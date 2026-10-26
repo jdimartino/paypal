@@ -672,12 +672,12 @@
     </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, getDocs, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCYVkQdL5ev8uvXz8tk3olYIjSvyZ_3A_k",
-            authDomain: "ingresos-gastos-pwa-2026.firebaseapp.com",
+            authDomain: "conciliador-jdm.web.app",
             projectId: "ingresos-gastos-pwa-2026",
             storageBucket: "ingresos-gastos-pwa-2026.firebasestorage.app",
             messagingSenderId: "607263647156",
@@ -691,7 +691,8 @@
         const db = getFirestore(app);
 
         const provider = new GoogleAuthProvider();
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        provider.setCustomParameters({ login_hint: 'dimartinoj@gmail.com' });
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
         let user = null;
         let cache = [];
@@ -710,6 +711,7 @@
         if (btnLogin) {
             btnLogin.onclick = async () => {
                 try {
+                    await setPersistence(auth, browserLocalPersistence);
                     if (isMobile) {
                         await signInWithRedirect(auth, provider);
                     } else {

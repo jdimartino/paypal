@@ -20,3 +20,8 @@ Registro cronológico y de solo anexado.
 - Auditoría local previa a la migración: Hosting conciliador-jdm y reglas e índices compartidos bajo la responsabilidad de IngresosYGastos.
 - Estandarización de AGENTS.md y creación de esta bitácora de solo anexado.
 - Se documenta que restore.sh modifica el estado Git; no se ejecuta, despliega ni hace push.
+
+## 2026-12-29
+
+- Corrección local de la UI: `public/tailwind.css` generado con Tailwind 3.4.17 a partir de `public/index.html`, regla de ocultamiento independiente de Tailwind y dimensiones de 24 × 24 del logo de Google. Se conservaron los puntos de corte de las etiquetas y la lógica de autenticación.
+- Verificados los scripts inline, las transiciones de autenticación simuladas y las utilidades CSS. Pendiente validación en navegador móvil; sin commit, push ni despliegue.
